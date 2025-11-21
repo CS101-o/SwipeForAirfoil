@@ -369,49 +369,115 @@
         const { useState, useRef, useEffect } = React;
 
         const features = [
+            // Category 1: Core Technical Features
             {
                 icon: "⚡",
-                title: "Real-time Optimization",
-                description: "Get instant aerodynamic performance predictions and design suggestions as you adjust parameters"
+                title: "Want Instant Performance Feedback?",
+                description: "Would you love to see aerodynamic predictions and design improvements in real-time as you tweak parameters?",
+                type: "question"
             },
             {
                 icon: "📊",
-                title: "Interactive Visualizations",
-                description: "3D pressure distributions, velocity fields, and performance charts updated in real-time"
-            },
-            {
-                icon: "🤖",
-                title: "AI Design Assistant",
-                description: "Natural language interface to describe your requirements and get AI-generated designs"
-            },
-            {
-                icon: "📚",
-                title: "Template Library",
-                description: "Access pre-optimized airfoil templates for different applications (drones, wind turbines, aircraft)"
+                title: "Need to SEE the Flow?",
+                description: "Would interactive 3D visualizations showing live pressure distributions and velocity fields help you design better?",
+                type: "question"
             },
             {
                 icon: "🎯",
-                title: "Multi-objective Goals",
-                description: "Optimize for multiple objectives simultaneously: lift, drag, efficiency, and structural constraints"
-            },
-            {
-                icon: "🔌",
-                title: "CAD Export",
-                description: "Export optimized designs directly to popular CAD formats (STEP, IGES, STL)"
+                title: "Juggling Multiple Goals?",
+                description: "Do you wish you could optimize for lift, drag, efficiency, AND structural constraints all at once?",
+                type: "question"
             },
             {
                 icon: "🌊",
-                title: "Flow Simulation Playback",
-                description: "Animated flow field visualizations showing how air moves around your design"
+                title: "Want to Watch Air Move?",
+                description: "Would animated flow visualizations that show exactly how air moves around your design be useful to you?",
+                type: "question"
+            },
+
+            // Category 2: Workflow & Integration
+            {
+                icon: "🔌",
+                title: "Plugin or Standalone App?",
+                description: "If you had to choose: Would you prefer this as a SolidWorks plugin or a complete standalone application?",
+                type: "choice"
             },
             {
+                icon: "📚",
+                title: "Need Pre-Built Templates?",
+                description: "Would you use ready-to-go airfoil templates optimized for YOUR specific application (drones, aircraft, wind turbines)?",
+                type: "question"
+            },
+            {
+                icon: "🔄",
+                title: "Export Straight to CAD?",
+                description: "Would it save you time if optimized designs exported directly to your CAD format (STEP, IGES, STL, Parasolid)?",
+                type: "question"
+            },
+
+            // Category 3: AI-Powered Assistance
+            {
+                icon: "🤖",
+                title: "Just Tell AI What You Need?",
+                description: "Would you love to describe your design requirements in plain English and get AI-generated airfoils instantly?",
+                type: "question"
+            },
+            {
+                icon: "🎓",
+                title: "Learn CFD While You Work?",
+                description: "Would an AI assistant that teaches you advanced CFD techniques as you design make you more confident?",
+                type: "question"
+            },
+            {
+                icon: "💬",
+                title: "Ever Used OpenFOAM Co-pilots?",
+                description: "Have you tried any AI chatbots or co-pilots that help with OpenFOAM coding and troubleshooting?",
+                type: "question"
+            },
+
+            // Category 4: Advanced Analytics
+            {
                 icon: "📈",
-                title: "Performance Analytics",
-                description: "Detailed reports on aerodynamic efficiency, Reynolds number effects, and flow characteristics"
+                title: "Want Deep Performance Insights?",
+                description: "Would detailed analytics on efficiency, Reynolds effects, and flow characteristics help you make better decisions?",
+                type: "question"
+            },
+            {
+                icon: "🔬",
+                title: "Explore the Design Space?",
+                description: "Would visualizing how different parameter combinations affect performance help you find the perfect design faster?",
+                type: "question"
+            },
+
+            // Category 5: User Experience Questions
+            {
+                icon: "😣",
+                title: "Is CFD Holding You Back?",
+                description: "Do you ever feel frustrated waiting hours (or days) for simulations to complete, wishing there was a faster way?",
+                type: "question"
+            },
+            {
+                icon: "🛠️",
+                title: "Ever Used CFD Tools Before?",
+                description: "Have you tried using CFD optimization tools in your work? (We want to understand your experience level)",
+                type: "question"
+            },
+            {
+                icon: "💰",
+                title: "Would You Buy SolidWorks Just for CFD?",
+                description: "If you don't have SolidWorks ($4,000+/year), would you really pay that much just to access CFD capabilities?",
+                type: "question"
+            },
+            {
+                icon: "⚡",
+                title: "Dream Tool: 10x Faster CFD?",
+                description: "Imagine an AI tool that makes optimization 10x faster than traditional CFD. Would you actually use this in your daily work?",
+                type: "question"
             }
         ];
 
         function App() {
+            const [showIntro, setShowIntro] = useState(true);
             const [currentIndex, setCurrentIndex] = useState(0);
             const [preferences, setPreferences] = useState([]);
             const [isDragging, setIsDragging] = useState(false);
@@ -527,31 +593,28 @@
                 setIsSubmitting(true);
                 setSubmitStatus(null);
 
-                const results = preferences.map(p => 
-                    `${p.preference === 'like' ? '✓' : '✗'} ${p.feature}`
-                ).join('\n');
-
-                const likedFeatures = preferences.filter(p => p.preference === 'like');
-                const dislikedFeatures = preferences.filter(p => p.preference === 'dislike');
+                const yesAnswers = preferences.filter(p => p.preference === 'like');
+                const noAnswers = preferences.filter(p => p.preference === 'dislike');
 
                 const emailData = {
                     message: `
-AirfoilLearner Feature Preferences Survey Results
+AirfoilLearner Survey Results
+=============================
 
 SUMMARY:
 --------
-Total Features: ${features.length}
-Liked: ${likedFeatures.length}
-Disliked: ${dislikedFeatures.length}
+Total Questions: ${features.length}
+Yes/Agree: ${yesAnswers.length}
+No/Disagree: ${noAnswers.length}
 
-LIKED FEATURES:
-${likedFeatures.map(p => `✓ ${p.feature}`).join('\n')}
+YES/AGREE RESPONSES:
+${yesAnswers.map(p => `✓ ${p.feature}`).join('\n') || 'None'}
 
-DISLIKED FEATURES:
-${dislikedFeatures.map(p => `✗ ${p.feature}`).join('\n')}
+NO/DISAGREE RESPONSES:
+${noAnswers.map(p => `✗ ${p.feature}`).join('\n') || 'None'}
 
-ALL RESPONSES:
-${results}
+ALL RESPONSES (in order):
+${preferences.map(p => `${p.preference === 'like' ? '✓' : '✗'} ${p.feature}`).join('\n')}
                     `
                 };
 
@@ -579,6 +642,58 @@ ${results}
                 setIsSubmitting(false);
             };
 
+            if (showIntro) {
+                return (
+                    <div className="container">
+                        <div className="completion-screen">
+                            <div className="header">
+                                <div className="logo">AirfoilLearner</div>
+                            </div>
+
+                            <div style={{ textAlign: 'left', maxWidth: '450px', margin: '0 auto' }}>
+                                <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#cbd5e1', marginBottom: '20px' }}>
+                                    We're a team of engineers and developers who've spent way too long watching CFD simulations crawl. Hours of waiting just to tweak one parameter and wait again.
+                                </p>
+                                <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#cbd5e1', marginBottom: '20px' }}>
+                                    <strong style={{ color: '#60a5fa' }}>It's 2025. This shouldn't be how engineering works.</strong>
+                                </p>
+                                <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#cbd5e1', marginBottom: '20px' }}>
+                                    AirfoilLearner is our answer – AI-powered CFD that gives you real-time feedback instead of overnight wait times. We're starting with airfoils, but the vision is bigger: <strong style={{ color: '#60a5fa' }}>making CFD fast and intuitive for everyone.</strong>
+                                </p>
+                                <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#cbd5e1', marginBottom: '20px' }}>
+                                    <strong style={{ color: '#f1f5f9' }}>Help us build the February demo.</strong>
+                                </p>
+                                <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#cbd5e1', marginBottom: '20px' }}>
+                                    Swipe through these features. Think about your CFD workflow – the painful parts, the parts you wish existed.
+                                </p>
+                                <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#cbd5e1', marginBottom: '30px' }}>
+                                    <span style={{ color: '#10b981' }}>Right = Want this</span><br/>
+                                    <span style={{ color: '#ef4444' }}>Left = Don't care</span>
+                                </p>
+                                <p style={{ fontSize: '15px', lineHeight: '1.8', color: '#94a3b8', marginBottom: '20px' }}>
+                                    Takes 90 seconds. Shapes what we build.
+                                </p>
+                                <p style={{ fontSize: '16px', lineHeight: '1.8', color: '#60a5fa', marginBottom: '30px' }}>
+                                    Let's make CFD less painful together.
+                                </p>
+                                <p style={{ fontSize: '14px', lineHeight: '1.6', color: '#64748b', marginBottom: '30px' }}>
+                                    – The AirfoilLearner Team<br/>
+                                    University of Manchester & University of Toronto
+                                </p>
+                            </div>
+
+                            <button
+                                onClick={() => setShowIntro(false)}
+                                className="submit-btn"
+                                style={{ maxWidth: '350px', margin: '0 auto' }}
+                            >
+                                Start Survey
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
             if (isCompleted) {
                 return (
                     <div className="container">
@@ -589,8 +704,8 @@ ${results}
                                 Your preferences will help us build the perfect demo for AirfoilLearner's February 2026 launch.
                             </p>
 
-                            <button 
-                                onClick={handleSubmit} 
+                            <button
+                                onClick={handleSubmit}
                                 className="submit-btn"
                                 disabled={isSubmitting}
                                 style={{ maxWidth: '350px', margin: '0 auto' }}
@@ -616,6 +731,20 @@ ${results}
             const currentFeature = features[currentIndex];
             const rotation = dragOffset.x * 0.05;
             const opacity = 1 - Math.abs(dragOffset.x) / 300;
+            const isQuestion = currentFeature.type === 'question';
+            const isChoice = currentFeature.type === 'choice';
+
+            // Determine swipe text based on card type
+            let leftSwipeText = 'Swipe left to skip';
+            let rightSwipeText = 'Swipe right to like';
+
+            if (isQuestion) {
+                leftSwipeText = 'No / Disagree';
+                rightSwipeText = 'Yes / Agree';
+            } else if (isChoice) {
+                leftSwipeText = 'Plugin';
+                rightSwipeText = 'Standalone';
+            }
 
             return (
                 <div className="container">
@@ -626,8 +755,8 @@ ${results}
 
                     <div className="progress-container">
                         <div className="progress-bar">
-                            <div 
-                                className="progress-fill" 
+                            <div
+                                className="progress-fill"
                                 style={{ width: `${((currentIndex + 1) / features.length) * 100}%` }}
                             />
                         </div>
@@ -643,12 +772,12 @@ ${results}
                                 <div className="card-background card-background-1"></div>
                             </>
                         )}
-                        
+
                         <div
                             ref={cardRef}
                             className="card"
                             style={{
-                                transform: isDragging 
+                                transform: isDragging
                                     ? `translate(${dragOffset.x}px, ${dragOffset.y}px) rotate(${rotation}deg)`
                                     : 'none',
                                 opacity: isDragging ? opacity : 1
@@ -668,10 +797,10 @@ ${results}
                     <div className="swipe-instructions">
                         <div className="swipe-hint">
                             <span>👈</span>
-                            <span>Swipe left to skip</span>
+                            <span>{leftSwipeText}</span>
                         </div>
                         <div className="swipe-hint">
-                            <span>Swipe right to like</span>
+                            <span>{rightSwipeText}</span>
                             <span>👉</span>
                         </div>
                     </div>
